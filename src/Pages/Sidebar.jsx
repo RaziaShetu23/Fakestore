@@ -1,127 +1,131 @@
 
+
 import React from "react";
 import { useNavigate, useLocation } from "react-router-dom";
 import { getDecodedUser } from "../Services/AuthUtils";
+import "./Sidebar.css";
 
 const Sidebar = ({
   activeTab = "dashboard",
   setActiveTab,
-  cartCount = 0,
+  cartCount = 0
 }) => {
+
   const navigate = useNavigate();
   const location = useLocation();
 
   const loggedInUser = getDecodedUser();
 
-  // Handle sidebar menu navigation
+  const displayName =
+    loggedInUser?.username ||
+    loggedInUser?.user ||
+    loggedInUser?.name ||
+    "Admin";
+
   const handleMenuClick = (tab) => {
     if (location.pathname === "/" && setActiveTab) {
       setActiveTab(tab);
     } else {
       navigate("/", {
-        state: { activeTab: tab },
+        state: { activeTab: tab }
       });
     }
   };
 
-  // Fake Store logo/title click: Go to Dashboard
   const handleLogoClick = () => {
     handleMenuClick("dashboard");
   };
 
+  const menuItems = [
+    {
+      id: "dashboard",
+      icon: "📊",
+      label: "Dashboard"
+    },
+    {
+      id: "products",
+      icon: "📦",
+      label: "Products"
+    },
+    {
+      id: "users",
+      icon: "👥",
+      label: "User List"
+    },
+    {
+      id: "carts",
+      icon: "🛒",
+      label: "Carts"
+    }
+  ];
+
   return (
-    <aside className="sidenav">
-      {/* BRAND / HOME BUTTON */}
-      <div
-        className="sidenav-header"
+    <aside className="sf-sidebar">
+
+      {/* LOGO */}
+
+      <button
+        className="sf-sidebar-logo"
         onClick={handleLogoClick}
-        style={{ cursor: "pointer" }}
-        role="button"
-        tabIndex={0}
-        onKeyDown={(e) => {
-          if (e.key === "Enter" || e.key === " ") {
-            e.preventDefault();
-            handleLogoClick();
-          }
-        }}
+        type="button"
       >
-        <span className="logo-icon">🛍️</span>
-        <h2>FakeStore</h2>
+        <span className="sf-logo-icon">🛍️</span>
+        <span className="sf-logo-text">StoreFlow</span>
+      </button>
+
+      {/* MENU */}
+
+      <div className="sf-menu-heading">
+        MAIN MENU
       </div>
 
-      <p className="menu-heading">MAIN MENU</p>
+      <nav className="sf-sidebar-menu">
 
-      <nav className="sidenav-menu">
-        {/* DASHBOARD */}
-        <button
-          className={`nav-item ${
-            activeTab === "dashboard" ? "active" : ""
-          }`}
-          onClick={() => handleMenuClick("dashboard")}
-        >
-          <span>📊</span>
-          Dashboard
-        </button>
+        {menuItems.map((item) => (
 
-        {/* PRODUCTS */}
-        <button
-          className={`nav-item ${
-            activeTab === "products" ? "active" : ""
-          }`}
-          onClick={() => handleMenuClick("products")}
-        >
-          <span>📦</span>
-          Products
-        </button>
+          <button
+            key={item.id}
+            type="button"
+            className={`sf-nav-item ${
+              activeTab === item.id &&
+              location.pathname !== "/cart"
+                ? "active"
+                : ""
+            }`}
+            onClick={() => handleMenuClick(item.id)}
+          >
 
-        {/* USER LIST */}
-        <button
-          className={`nav-item ${
-            activeTab === "users" ? "active" : ""
-          }`}
-          onClick={() => handleMenuClick("users")}
-        >
-          <span>👥</span>
-          User List
-        </button>
+            <span className="sf-nav-icon">
+              {item.icon}
+            </span>
 
-        {/* CUSTOMER CARTS */}
-        <button
-          className={`nav-item ${
-            activeTab === "carts" ? "active" : ""
-          }`}
-          onClick={() => handleMenuClick("carts")}
-        >
-          <span>🛒</span>
-          Carts
-        </button>
+            <span className="sf-nav-label">
+              {item.label}
+            </span>
 
-        {/* SHOPPING CART */}
-        <button
-          className={`nav-item ${
-            location.pathname === "/cart" ? "active" : ""
-          }`}
-          onClick={() => navigate("/cart")}
-        >
-          <span>🛍️</span>
-          Shopping Cart
-          <span className="cart-count">{cartCount}</span>
-        </button>
+          </button>
+
+        ))}
+
+   
+
       </nav>
 
-      {/* SIDEBAR FOOTER */}
-      <div className="sidenav-footer">
-        <div className="sidebar-user">
-          <div className="user-avatar">👤</div>
+      {/* ADMIN PROFILE */}
 
-          <div>
-            <strong>
-              {loggedInUser?.user || "Admin"}
-            </strong>
-            <small>Administrator</small>
-          </div>
+      <div className="sf-sidebar-footer">
+
+        <div className="sf-admin-avatar">
+          👤
         </div>
+
+        <div className="sf-admin-info">
+          <strong>{displayName}</strong>
+          <span>Administrator</span>
+        </div>
+
       </div>
+
     </aside>
   );
 };

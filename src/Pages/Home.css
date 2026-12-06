@@ -1279,10 +1279,10 @@ textarea {
 
 .dashboard-table th,
 .dashboard-table td {
-  padding: 15px 13px;
-  border-bottom: 1px solid #edf0f5;
-  font-size: 12px;
+  padding: 12px 9px;
   white-space: nowrap;
+}
+
 }
 
 .dashboard-table th {
@@ -1738,8 +1738,8 @@ textarea {
     font-size: 11px;
   }
 
-  .dashboard-product-info strong {
-    max-width: 130px;
+.dashboard-product-info strong {
+  max-width: 130px;
   }
 
   .table-container {
@@ -1752,3 +1752,815 @@ textarea {
     white-space: nowrap;
   }
 }
+
+/* ==========================================
+   STOREFLOW - ADMIN DASHBOARD REDESIGN
+   Reference: Black & Yellow Admin Dashboard
+   ========================================== */
+
+.home-layout {
+  background: #f5f5f5;
+  color: #202124;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.home-main {
+  background: #f5f5f5;
+  padding: 25px 24px;
+}
+
+/* SIDEBAR */
+
+.sidenav {
+  background: #151515;
+  color: #ffffff;
+  width: 255px;
+  flex: 0 0 255px;
+  padding: 20px 15px;
+  box-shadow: none;
+}
+
+.sidenav-header {
+  border-bottom: 1px solid #303030;
+  padding-bottom: 20px;
+}
+
+.logo-icon {
+  background: #ffc400;
+  color: #171717;
+  border-radius: 10px;
+  box-shadow: none;
+}
+
+.brand-copy strong {
+  color: #ffffff;
+  font-size: 18px;
+}
+
+.brand-copy small {
+  color: #aaaaaa;
+}
+
+.menu-heading {
+  color: #888888;
+}
+
+.nav-item {
+  min-height: 47px;
+  border-radius: 9px;
+  color: #c5c5c5;
+  font-size: 14px;
+  transition: .2s ease;
+}
+
+.nav-item:hover {
+  color: #ffffff;
+  background: #292929;
+  transform: none;
+}
+
+.nav-item.active {
+  background: #ffc400;
+  color: #171717;
+  box-shadow: none;
+  font-weight: 750;
+}
+
+.nav-item .cart-count {
+  background: #ffc400;
+  color: #171717;
+}
+
+.sidenav-footer {
+  border-top: 1px solid #303030;
+}
+
+.user-avatar {
+  background: #ffc400;
+  color: #171717;
+}
+
+/* HEADER */
+
+.home-header {
+  min-height: 55px;
+  margin-bottom: 25px;
+  padding: 0 4px 17px;
+  border-bottom: 1px solid #e9e9e9;
+}
+
+.home-header-title h1 {
+  color: #202124;
+  font-size: 26px;
+  font-weight: 750;
+}
+
+.home-header-title p {
+  color: #888888;
+}
+
+.shopping-cart-btn {
+  background: #fff4c9;
+  color: #5b4800;
+}
+
+.shopping-cart-btn:hover {
+  background: #ffe79a;
+}
+
+.header-cart-count {
+  background: #ffc400;
+  color: #171717;
+}
+
+.home-header .logout-btn {
+  background: #252525;
+  color: #ffffff;
+  border-radius: 8px;
+}
+
+.home-header .logout-btn:hover {
+  background: #444444;
+}
+
+/* DASHBOARD SPACING */
+
+.dashboard-overview {
+  gap: 20px;
+}
+
+/* WELCOME AREA */
+
+.overview-welcome {
+  min-height: 165px;
+  padding: 27px 32px;
+  border-radius: 12px;
+  background: linear-gradient(110deg, #242424, #454545);
+  box-shadow: none;
+}
+
+.overview-welcome::before {
+  background: rgba(255,196,0,.10);
+}
+
+.overview-eyebrow {
+  background: rgba(255,196,0,.13);
+  border-color: rgba(255,196,0,.3);
+  color: #ffd84f;
+}
+
+.overview-welcome h2 {
+  font-size: 25px;
+}
+
+.overview-primary-btn {
+  background: #ffc400;
+  color: #171717;
+  border-radius: 8px;
+}
+
+.overview-primary-btn:hover {
+  background: #ffda4b;
+}
+
+/* STATISTICS */
+
+.overview-stats {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 15px;
+}
+
+.overview-stat {
+  min-height: 125px;
+  padding: 18px;
+  border: 1px solid #e8e8e8;
+  border-radius: 11px;
+  box-shadow: none;
+  background: #ffffff;
+}
+
+.overview-stat:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 7px 20px rgba(0,0,0,.06);
+}
+
+.overview-stat-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 9px;
+}
+
+.overview-stat > strong {
+  font-size: 27px;
+  color: #202124;
+}
+
+/* STAT ICON COLORS */
+
+.stat-violet {
+  color: #7c3aed;
+}
+
+.stat-blue {
+  color: #2563eb;
+}
+
+.stat-orange {
+  color: #d99a00;
+}
+
+.stat-green {
+  color: #0d9b73;
+}
+
+/* STORE OVERVIEW */
+
+.overview-heading {
+  margin-top: 3px;
+}
+
+.overview-heading h2 {
+  color: #202124;
+  font-size: 21px;
+}
+
+.overview-live {
+  background: #e8f7ef;
+  color: #16865d;
+}
+
+/* VALUE CARDS */
+
+.overview-value-card {
+  padding: 19px;
+  border: 1px solid #e9e9e9;
+  border-radius: 11px;
+  box-shadow: none;
+  background: #ffffff;
+}
+
+.overview-value-card .value-icon {
+  background: #fff3c6;
+  border-radius: 10px;
+}
+
+.overview-value-card strong {
+  color: #202124;
+  font-size: 23px;
+}
+
+/* ANALYTICS PANELS */
+
+.overview-panels {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.overview-panel {
+  padding: 20px;
+  border: 1px solid #e8e8e8;
+  border-radius: 11px;
+  background: #ffffff;
+  box-shadow: none;
+}
+
+.panel-heading {
+  padding-bottom: 13px;
+  margin-bottom: 17px;
+  border-bottom: 1px solid #eeeeee;
+}
+
+.panel-heading h3 {
+  font-size: 15px;
+  color: #252525;
+}
+
+.panel-heading-icon {
+  background: #fff3c5;
+  border-radius: 9px;
+}
+
+/* CATEGORY ANALYTICS */
+
+.category-bars {
+  gap: 20px;
+}
+
+.category-track {
+  height: 9px;
+  background: #eeeeee;
+}
+
+.fill-0 {
+  background: #ffc400;
+}
+
+.fill-1 {
+  background: #4385ed;
+}
+
+.fill-2 {
+  background: #10b981;
+}
+
+.fill-3 {
+  background: #ed4770;
+}
+
+.fill-4 {
+  background: #8b5cf6;
+}
+
+/* STORE SNAPSHOT */
+
+.snapshot-row {
+  padding: 13px 0;
+  border-bottom: 1px solid #eeeeee;
+}
+
+.snapshot-row strong {
+  color: #252525;
+}
+
+.snapshot-link {
+  background: #fff3c5;
+  color: #6b5200;
+  border-radius: 8px;
+}
+
+.snapshot-link:hover {
+  background: #ffe69a;
+}
+
+/* RECENT PRODUCTS */
+
+.recent-products-panel {
+  padding: 20px;
+}
+
+.text-action {
+  background: #fff3c5;
+  color: #715600;
+  border-radius: 7px;
+}
+
+.dashboard-product-row {
+  padding: 13px 0;
+  border-top: 1px solid #eeeeee;
+}
+
+.dashboard-product-image {
+  background: #f6f6f6;
+  border-radius: 8px;
+}
+
+.dashboard-product-info strong {
+  color: #303030;
+  font-size: 13px;
+}
+
+.dashboard-product-price {
+  color: #16865d;
+  font-weight: 750;
+}
+
+.dashboard-product-view {
+  background: #fff3c5;
+  color: #715600;
+  border-radius: 8px;
+}
+
+.dashboard-product-view:hover {
+  background: #ffc400;
+  color: #171717;
+}
+
+/* USER TABLE */
+
+.table-container {
+  border: 1px solid #e9e9e9;
+  border-radius: 11px;
+  box-shadow: none;
+}
+
+.dashboard-table th {
+  background: #f5f5f5;
+  color: #303030;
+}
+
+.dashboard-table tbody tr:hover {
+  background: #fffbed;
+}
+
+.total-count {
+  background: #fff3c5;
+  color: #735700;
+}
+
+/* MODAL */
+
+.edit-user-modal {
+  border-radius: 12px;
+}
+
+.save-edit-btn {
+  background: #ffc400;
+  color: #171717;
+}
+
+.save-edit-btn:hover {
+  background: #e5b000;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1100px) {
+  .overview-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .overview-panels {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 760px) {
+  .home-main {
+    padding: 18px;
+  }
+
+  .sidenav {
+    width: 76px;
+    flex-basis: 76px;
+  }
+
+  .overview-panels {
+    grid-template-columns: 1fr;
+  }
+
+  .overview-welcome {
+    padding: 22px;
+  }
+
+  .home-header {
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 480px) {
+  .overview-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .overview-stat {
+    padding: 13px;
+  }
+
+  .home-main {
+    padding: 13px;
+  }
+
+  .dashboard-product-info strong {
+    max-width: 130px;
+  }
+}
+
+/* ==========================================
+   STOREFLOW - PIE & BAR CHART DESIGN
+   ========================================== */
+
+.overview-panels {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 17px;
+  align-items: stretch;
+}
+
+.chart-panel {
+  min-width: 0;
+  overflow: hidden;
+  transition: transform 0.25s ease,
+              box-shadow 0.25s ease;
+}
+
+.chart-panel:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px rgba(31, 41, 55, 0.08);
+}
+
+.dashboard-chart {
+  width: 100%;
+  height: 290px;
+  min-width: 0;
+  margin-top: 5px;
+}
+
+.chart-panel .panel-heading {
+  margin-bottom: 12px;
+}
+
+.chart-panel .recharts-wrapper {
+  max-width: 100%;
+}
+
+.chart-panel .recharts-tooltip-wrapper {
+  outline: none;
+}
+
+.chart-panel .recharts-default-tooltip {
+  border: 1px solid #eeeeee !important;
+  border-radius: 9px !important;
+  box-shadow: 0 5px 18px rgba(0,0,0,0.08);
+}
+
+/* TABLET */
+
+@media (max-width: 1100px) {
+  .overview-panels {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .dashboard-chart {
+    height: 280px;
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 760px) {
+  .overview-panels {
+    grid-template-columns: 1fr;
+  }
+
+  .dashboard-chart {
+    height: 280px;
+  }
+}
+
+/* SMALL MOBILE */
+
+@media (max-width: 480px) {
+  .chart-panel {
+    padding: 15px;
+  }
+
+  .dashboard-chart {
+    height: 260px;
+  }
+}
+
+/* ==========================================
+   STOREFLOW PROFESSIONAL CHART LAYOUT
+   FINAL DASHBOARD CHART FIX
+========================================== */
+
+/* THREE COLUMN ANALYTICS LAYOUT */
+
+.dashboard-overview .overview-panels {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 18px;
+  width: 100%;
+  align-items: stretch;
+}
+
+/* CHART CARD */
+
+.dashboard-overview .chart-panel {
+  min-width: 0;
+  min-height: 370px;
+  padding: 20px;
+  overflow: hidden;
+  background: #ffffff;
+  border: 1px solid #edf0f7;
+  border-radius: 14px;
+  box-shadow: 0 5px 18px rgba(31, 41, 55, 0.04);
+}
+
+/* CHART HEADER */
+
+.dashboard-overview .chart-panel .panel-heading {
+  margin-bottom: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #f0f2f6;
+}
+
+.dashboard-overview .chart-panel .panel-heading h3 {
+  font-size: 15px;
+  font-weight: 800;
+  color: #26324b;
+}
+
+.dashboard-overview .chart-panel .panel-heading p {
+  font-size: 11px;
+  color: #929bad;
+}
+
+/* IMPORTANT: CHART HEIGHT */
+
+.dashboard-overview .dashboard-chart {
+  display: block;
+  position: relative;
+  width: 100%;
+  height: 290px !important;
+  min-height: 290px;
+  min-width: 0;
+  margin-top: 10px;
+}
+
+/* RESPONSIVE CHART */
+
+.dashboard-overview .dashboard-chart .recharts-responsive-container {
+  width: 100% !important;
+  height: 100% !important;
+}
+
+/* CHART TOOLTIP */
+
+.dashboard-overview .recharts-default-tooltip {
+  border: 1px solid #edf0f7 !important;
+  border-radius: 9px !important;
+  box-shadow: 0 5px 18px rgba(0, 0, 0, 0.08) !important;
+}
+
+/* STORE SNAPSHOT */
+
+.dashboard-overview .overview-panels > .overview-panel:not(.chart-panel) {
+  min-width: 0;
+  min-height: 370px;
+}
+
+/* TABLET */
+
+@media (max-width: 1100px) {
+  .dashboard-overview .overview-panels {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 760px) {
+  .dashboard-overview .overview-panels {
+    grid-template-columns: 1fr !important;
+  }
+
+  .dashboard-overview .chart-panel {
+    min-height: 340px;
+  }
+
+  .dashboard-overview .dashboard-chart {
+    height: 270px !important;
+    min-height: 270px;
+  }
+}
+
+/* SMALL MOBILE */
+
+@media (max-width: 480px) {
+  .dashboard-overview .chart-panel {
+    padding: 15px;
+  }
+
+  .dashboard-overview .dashboard-chart {
+    height: 260px !important;
+    min-height: 260px;
+  }
+}
+    /* FINAL RECHARTS RENDER FIX */
+
+.dashboard-overview .dashboard-chart {
+  display: block;
+  width: 100%;
+  height: 300px !important;
+  min-height: 300px;
+  min-width: 0;
+  position: relative;
+}
+
+.dashboard-overview .chart-panel {
+  min-width: 0;
+  min-height: 370px;
+  overflow: visible;
+}
+
+.dashboard-overview .overview-panels {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 18px;
+}
+
+@media (max-width: 1100px) {
+  .dashboard-overview .overview-panels {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
+
+@media (max-width: 760px) {
+  .dashboard-overview .overview-panels {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+/* ==========================================
+   EDIT USER - CUSTOM VALIDATION
+========================================== */
+
+.edit-form-error {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px;
+
+  width: 100%;
+  margin-top: 7px;
+
+  color: #ff0000 !important;
+  font-size: 12px;
+  font-weight: 600;
+
+  text-align: left;
+  animation: errorAppear .2s ease;
+}
+
+.edit-form-error-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 19px;
+  height: 19px;
+  min-width: 19px;
+
+  border-radius: 4px;
+
+  background: #ea580c;
+  color: #ffffff;
+
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.edit-form-group input.input-error {
+  border: 1.5px solid #ef4444;
+  background: #fffafa;
+}
+
+.edit-form-group input.input-error:focus {
+  border-color: #6366f1;
+  box-shadow: 0 0 0 3px rgba(99,102,241,.12);
+}
+@keyframes errorAppear {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+    /* VALIDATION ERROR TEXT - RED COLOR */
+
+  /* ONLY CHANGE ERROR TEXT COLOR TO RED */
+
+.edit-user-modal .edit-form-error span:not(.edit-form-error-icon) {
+  color: #ff0000 !important;
+  -webkit-text-fill-color: #ff0000 !important;
+
+/* FINAL ERROR TEXT COLOR */
+
+.edit-form-error span:not(.edit-form-error-icon) {
+  color: #ff0000 !important;
+  -webkit-text-fill-color: #ff0000 !important;
+}
+
+/* WARNING ICON - ORANGE */
+
+.edit-form-error .edit-form-error-icon {
+  background-color: #ea580c !important;
+  color: #ffffff !important;
+}
+
+}
+}
+
+}
+  }
+}
+
+  }
+}
+  }
+}
+
+  }
+}
+
+  }
+}
+
+  
+

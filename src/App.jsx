@@ -319,19 +319,20 @@ function App() {
 
         {/* PRODUCT DETAILS */}
         <Route
-          path="/product-details/:id"
-          element={
-            token ? (
-              <ProductDetails
-                products={products}
-                loading={loading}
-                onDeleteProduct={handleDeleteProduct}
-              />
-            ) : (
-              <Navigate to="/login" replace />
-            )
-          }
-        />
+  path="/product-details/:id"
+  element={
+    token ? (
+      <ProductDetails
+        products={products}
+        loading={loading}
+        onDeleteProduct={handleDeleteProduct}
+        onAddToCart={handleAddToCart}
+      />
+    ) : (
+      <Navigate to="/login" replace />
+    )
+  }
+/>
 
         {/* ADD PRODUCT */}
         <Route
