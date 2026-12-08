@@ -1,6 +1,6 @@
 
 import React, { useEffect, useMemo, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useLocation } from "react-router-dom";
 import toast from "react-hot-toast";
 
 import {
@@ -106,11 +106,86 @@ const Home = ({
 }) => {
 
   const navigate = useNavigate();
-
+const location = useLocation();
   // NAVIGATION
 
   const [activeTab, setActiveTab] = useState("dashboard");
 
+// ========================================
+// ORDERS PAGE STATE
+// ========================================
+
+const [orders, setOrders] = useState(() => {
+  try {
+    const savedOrders = localStorage.getItem("storeflow-orders");
+    const parsedOrders = savedOrders
+      ? JSON.parse(savedOrders)
+      : [];
+
+    return Array.isArray(parsedOrders) ? parsedOrders : [];
+  } catch (error) {
+    console.error("Orders loading error:", error);
+    return [];
+  }
+});
+
+const [trackingOrderId, setTrackingOrderId] = useState(null);
+
+// OPEN SIDEBAR TAB FROM ROUTE STATE
+
+useEffect(() => {
+  const requestedTab = location.state?.activeTab;
+
+  if (requestedTab) {
+    setActiveTab(requestedTab);
+
+    navigate("/", {
+      replace: true,
+      state: null
+    });
+  }
+}, [location.state, navigate]);
+
+// REFRESH ORDER HISTORY WHEN ORDERS TAB OPENS
+
+useEffect(() => {
+  if (activeTab !== "orders") return;
+
+  try {
+    const savedOrders = JSON.parse(
+      localStorage.getItem("storeflow-orders") || "[]"
+    );
+
+    setOrders(
+      Array.isArray(savedOrders) ? savedOrders : []
+    );
+  } catch (error) {
+    console.error("Orders loading error:", error);
+    setOrders([]);
+  }
+}, [activeTab]);
+
+// ========================================
+// WISHLIST STATE - LOCAL STORAGE
+// ========================================
+
+const [wishlist, setWishlist] = useState(() => {
+  try {
+    const savedWishlist = localStorage.getItem("storeflow-wishlist");
+    return savedWishlist ? JSON.parse(savedWishlist) : [];
+  } catch {
+    return [];
+  }
+});
+
+// SAVE WISHLIST AUTOMATICALLY
+
+useEffect(() => {
+  localStorage.setItem(
+    "storeflow-wishlist",
+    JSON.stringify(wishlist)
+  );
+}, [wishlist]);
   // PRODUCT FILTER
 
   const [searchTerm, setSearchTerm] = useState("");
@@ -291,6 +366,66 @@ const Home = ({
   const handleViewDetails = id => {
     navigate(`/product-details/${id}`);
   };
+
+
+  // ========================================
+  // PRODUCT DISCOUNT
+  // ========================================
+
+  const getDiscountPercent = (productId) => {
+    const remainder = Number(productId) % 5;
+
+    if (!remainder) return 0;
+
+    return remainder * 5 + 5;
+  };
+
+  // ========================================
+  // ADD / REMOVE WISHLIST
+  // ========================================
+
+  const toggleWishlist = (product) => {
+    if (!product) return;
+
+    setWishlist(previous => {
+      const alreadyExists = previous.some(
+        item => Number(item.id) === Number(product.id)
+      );
+
+      if (alreadyExists) {
+        toast.success("Removed from Wishlist!");
+
+        return previous.filter(
+          item => Number(item.id) !== Number(product.id)
+        );
+      }
+
+      toast.success("Added to Wishlist!");
+
+      return [...previous, product];
+    });
+  };
+
+  // CHECK WISHLIST STATUS
+
+  const isWishlisted = (productId) => {
+    return wishlist.some(
+      item => Number(item.id) === Number(productId)
+    );
+  };
+
+  // REMOVE FROM WISHLIST PAGE
+
+  const removeFromWishlist = (productId) => {
+    setWishlist(previous =>
+      previous.filter(
+        item => Number(item.id) !== Number(productId)
+      )
+    );
+
+    toast.success("Removed from Wishlist!");
+  };
+
 
   const handleAddToCart = product => {
 
@@ -529,11 +664,12 @@ const Home = ({
       {/* SIDEBAR */}
 
       <Sidebar
-        activeTab={activeTab}
-        setActiveTab={setActiveTab}
-        onLogout={onLogout}
-        cartCount={cartCount}
-      />
+  activeTab={activeTab}
+  setActiveTab={setActiveTab}
+  onLogout={onLogout}
+  cartCount={cartCount}
+  wishlistCount={wishlist.length}
+/>
 
       <main className="home-main">
 
@@ -543,17 +679,23 @@ const Home = ({
 
           <div className="home-header-title">
 
-            <h1>
-              {activeTab === "dashboard"
-                ? "Admin Dashboard"
-                : activeTab === "products"
-                ? "Products"
-                : activeTab === "users"
-                ? "User List"
-                : activeTab === "productivity"
-                ? "Productivity"
-                : "Customer Carts"}
-            </h1>
+          
+<h1>
+  {activeTab === "dashboard"
+    ? "Admin Dashboard"
+    : activeTab === "products"
+    ? "Products"
+    : activeTab === "wishlist"
+    ? "My Wishlist"
+    : activeTab === "orders"
+    ? "My Orders"
+    : activeTab === "users"
+    ? "User List"
+    : activeTab === "productivity"
+    ? "Productivity"
+    : "Customer Carts"}
+</h1>
+
 
             <p>Welcome back, {displayName}</p>
 
@@ -1160,12 +1302,46 @@ const Home = ({
 
                   <div className="product-card" key={product.id}>
 
-                    <div className="product-image-box">
-                      <img
-                        src={product.image}
-                        alt={product.title}
-                      />
-                    </div>
+
+               
+
+<div className="product-image-box">
+
+  {/* DISCOUNT BADGE */}
+  {getDiscountPercent(product.id) > 0 && (
+    <span className="product-discount-badge">
+      -{getDiscountPercent(product.id)}%
+    </span>
+  )}
+
+  {/* WISHLIST HEART BUTTON */}
+  <button
+    type="button"
+    className={`product-wishlist-btn ${
+      isWishlisted(product.id) ? "wishlisted" : ""
+    }`}
+    onClick={() => toggleWishlist(product)}
+    aria-label={
+      isWishlisted(product.id)
+        ? "Remove from wishlist"
+        : "Add to wishlist"
+    }
+    title={
+      isWishlisted(product.id)
+        ? "Remove from Wishlist"
+        : "Add to Wishlist"
+    }
+  >
+    {isWishlisted(product.id) ? "♥" : "♡"}
+  </button>
+
+  {/* PRODUCT IMAGE */}
+  <img
+    src={product.image}
+    alt={product.title}
+  />
+
+</div>
 
                     <div className="product-card-content">
 
@@ -1181,17 +1357,34 @@ const Home = ({
                         {product.description}
                       </p>
 
-                      <div className="product-price-rating">
+                      
 
-                        <strong>
-                          ${Number(product.price || 0).toFixed(2)}
-                        </strong>
+<div className="product-price-rating">
 
-                        <span>
-                          ⭐ {product.rating?.rate || 0}
-                        </span>
+  <div className="product-price-values">
 
-                      </div>
+    <strong>
+      ${(
+        Number(product.price || 0) *
+        (1 - getDiscountPercent(product.id) / 100)
+      ).toFixed(2)}
+    </strong>
+
+    {getDiscountPercent(product.id) > 0 && (
+      <del>
+        ${Number(product.price || 0).toFixed(2)}
+      </del>
+    )}
+
+  </div>
+
+  <span>
+    ⭐ {product.rating?.rate || 0}
+  </span>
+
+</div>
+
+
 
                       <div className="product-card-actions">
 
@@ -1225,6 +1418,175 @@ const Home = ({
           </section>
 
         )}
+
+{/* ========================================
+    WISHLIST PAGE
+======================================== */}
+
+{activeTab === "wishlist" && (
+
+  <section className="wishlist-page">
+
+    {/* WISHLIST HEADER */}
+
+    <div className="wishlist-page-header">
+
+      <div>
+        
+      </div>
+
+      <button
+        type="button"
+        className="wishlist-browse-btn"
+        onClick={() => setActiveTab("products")}
+      >
+        Browse Products →
+      </button>
+
+    </div>
+
+    {/* EMPTY WISHLIST */}
+
+    {wishlist.length === 0 ? (
+
+      <div className="wishlist-empty">
+
+        <div className="wishlist-empty-icon">
+          ♡
+        </div>
+
+        <h3>Your Wishlist is Empty</h3>
+
+        <p>
+          You haven't added any products to your wishlist yet.
+        </p>
+
+        <button
+          type="button"
+          onClick={() => setActiveTab("products")}
+        >
+          Explore Products
+        </button>
+
+      </div>
+
+    ) : (
+
+      /* WISHLIST PRODUCT GRID */
+
+      <div className="wishlist-products-grid">
+
+        {wishlist.map(product => {
+
+          const discount = getDiscountPercent(product.id);
+
+          const finalPrice =
+            Number(product.price || 0) * (1 - discount / 100);
+
+          return (
+
+            <div
+              className="wishlist-product-card"
+              key={product.id}
+            >
+
+              {/* PRODUCT IMAGE */}
+
+              <div className="wishlist-product-image">
+
+                {discount > 0 && (
+                  <span className="wishlist-discount-badge">
+                    -{discount}%
+                  </span>
+                )}
+
+                <img
+                  src={product.image}
+                  alt={product.title}
+                />
+
+                <button
+                  type="button"
+                  className="wishlist-remove-btn"
+                  onClick={() => removeFromWishlist(product.id)}
+                  title="Remove from Wishlist"
+                  aria-label="Remove from Wishlist"
+                >
+                  ♥
+                </button>
+
+              </div>
+
+              {/* PRODUCT INFORMATION */}
+
+              <div className="wishlist-product-content">
+
+                <span className="wishlist-product-category">
+                  {product.category}
+                </span>
+
+                <h3 title={product.title}>
+                  {product.title}
+                </h3>
+
+                <div className="wishlist-product-rating">
+                  ⭐ {product.rating?.rate || 0}
+                  <span>
+                    ({product.rating?.count || 0})
+                  </span>
+                </div>
+
+                <div className="wishlist-product-price">
+
+                  <strong>
+                    ${finalPrice.toFixed(2)}
+                  </strong>
+
+                  {discount > 0 && (
+                    <del>
+                      ${Number(product.price || 0).toFixed(2)}
+                    </del>
+                  )}
+
+                </div>
+
+                {/* PRODUCT ACTIONS */}
+
+                <div className="wishlist-product-actions">
+
+                  <button
+                    type="button"
+                    className="wishlist-view-btn"
+                    onClick={() => handleViewDetails(product.id)}
+                  >
+                    View Details
+                  </button>
+
+                  <button
+                    type="button"
+                    className="wishlist-cart-btn"
+                    onClick={() => handleAddToCart(product)}
+                  >
+                    Add to Cart
+                  </button>
+
+                </div>
+
+              </div>
+
+            </div>
+
+          );
+
+        })}
+
+      </div>
+
+    )}
+
+  </section>
+
+)}
 
         {/* ========================================
             USER LIST
@@ -1442,6 +1804,277 @@ const Home = ({
           </section>
 
         )}
+
+{/* ========================================
+    STOREFLOW ORDERS PAGE
+======================================== */}
+
+{activeTab === "orders" && (
+
+  <section className="orders-page">
+
+    {/* ORDERS HEADER */}
+
+    <div className="orders-page-header">
+
+      <div>
+        
+      </div>
+
+      <div className="orders-total-box">
+        <span>Total Orders</span>
+        <strong>{orders.length}</strong>
+      </div>
+
+    </div>
+
+
+    {/* EMPTY ORDERS */}
+
+    {orders.length === 0 ? (
+
+      <div className="orders-empty">
+
+        <div className="orders-empty-icon">
+          📦
+        </div>
+
+        <h3>No Orders Yet</h3>
+
+        <p>
+          Your placed orders will appear here.
+        </p>
+
+        <button
+          type="button"
+          onClick={() => setActiveTab("products")}
+        >
+          Explore Products →
+        </button>
+
+      </div>
+
+    ) : (
+
+      <div className="orders-list">
+
+        {orders.map((order, index) => {
+
+          const orderKey =
+            order.orderId || `order-${index}`;
+
+          const orderProducts =
+            Array.isArray(order.products)
+              ? order.products
+              : [];
+
+          const orderTotal =
+            Number(order.grandTotal) ||
+            orderProducts.reduce(
+              (total, item) =>
+                total +
+                Number(item.price || 0) *
+                (Number(item.quantity) || 0),
+              0
+            );
+
+          const orderDate = order.createdAt
+            ? new Date(order.createdAt).toLocaleString()
+            : "Date unavailable";
+
+          const customer = order.customer || {};
+
+          const isTracking =
+            trackingOrderId === orderKey;
+
+          return (
+
+            <article
+              className="order-card"
+              key={orderKey}
+            >
+
+              {/* ORDER HEADER */}
+
+              <div className="order-card-header">
+
+                <div className="order-header-info">
+
+                  <h3>
+                    Order #{String(orderKey).replace(/^SF-/, "")}
+                  </h3>
+
+                  <span>{orderDate}</span>
+
+                </div>
+
+                <div className="order-header-actions">
+
+                  <span className="order-status-badge">
+                    {order.orderStatus || "Order Placed"}
+                  </span>
+
+                 
+<button
+  type="button"
+  className="track-order-btn"
+  onClick={() =>
+    navigate(
+      `/track-order/${encodeURIComponent(order.orderId)}`
+    )
+  }
+>
+  🚚 Track Order
+</button>
+ 
+
+                </div>
+
+              </div>
+
+
+              {/* PRODUCT LIST */}
+
+              <div className="order-products-list">
+
+                {orderProducts.map((item, itemIndex) => {
+
+                  const quantity =
+                    Number(item.quantity) || 0;
+
+                  const price =
+                    Number(item.price) || 0;
+
+                  return (
+
+                    <div
+                      className="order-product-row"
+                      key={`${item.id}-${itemIndex}`}
+                    >
+
+                      <div className="order-product-image">
+
+                        <img
+                          src={item.image}
+                          alt={item.title}
+                        />
+
+                      </div>
+
+                      <div className="order-product-info">
+
+                        <strong title={item.title}>
+                          {item.title || "Product"}
+                        </strong>
+
+                        <span>
+                          {quantity} × ${price.toFixed(2)}
+                        </span>
+
+                      </div>
+
+                      <strong className="order-product-price">
+                        ${(price * quantity).toFixed(2)}
+                      </strong>
+
+                    </div>
+
+                  );
+
+                })}
+
+              </div>
+
+
+              {/* TRACKING DETAILS */}
+
+              {isTracking && (
+
+                <div className="order-tracking-panel">
+
+                  <strong>Order Tracking</strong>
+
+                  <div className="tracking-status">
+                    <span className="tracking-dot"></span>
+
+                    <div>
+                      <strong>
+                        {order.orderStatus || "Order Placed"}
+                      </strong>
+
+                      <p>
+                        Your order has been saved successfully.
+                      </p>
+                    </div>
+                  </div>
+
+                  <p className="tracking-note">
+                    Live courier tracking is not connected.
+                  </p>
+
+                </div>
+
+              )}
+
+
+              {/* ORDER FOOTER */}
+
+              <div className="order-card-footer">
+
+                <div className="order-shipping-info">
+
+                  <span>Ship to</span>
+
+                  <strong>
+                    {customer.fullName || "Customer"}
+                  </strong>
+
+                  <p>
+                    {[customer.address, customer.city]
+                      .filter(Boolean)
+                      .join(", ") || "Address unavailable"}
+                  </p>
+
+                  <p>
+                    {customer.phone || "Phone unavailable"}
+                  </p>
+
+                </div>
+
+                <div className="order-payment-info">
+
+                  <span>Payment</span>
+
+                  <strong>
+                    {order.paymentMethod === "cod"
+                      ? "Cash on Delivery"
+                      : order.paymentMethod === "online"
+                      ? "Online Payment (Demo)"
+                      : order.paymentMethod || "Not specified"}
+                  </strong>
+
+                  <h3>
+                    Total: ${orderTotal.toFixed(2)}
+                  </h3>
+
+                </div>
+
+              </div>
+
+            </article>
+
+          );
+
+        })}
+
+      </div>
+
+    )}
+
+  </section>
+
+)}
+
 
       </main>
 

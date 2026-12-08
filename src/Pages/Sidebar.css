@@ -191,6 +191,12 @@
   font-weight: 800;
 }
 
+/* WISHLIST COUNT */
+
+.sf-wishlist-count {
+  background: #e53935;
+  color: #ffffff;
+}
 /* FOOTER */
 
 .sf-sidebar-footer {

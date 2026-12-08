@@ -5,38 +5,72 @@ import { saveAuthData } from "../Services/AuthUtils";
 import "./Login.css";
 
 const Login = ({ onLoginSuccess }) => {
-  const [username, setUsername] = useState("mor_2314");
-  const [password, setPassword] = useState("83r5^_");
+ const [username, setUsername] = useState("emilys");
+const [password, setPassword] = useState("emilyspass");
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
 
-  const handleSubmit = async (e) => {
-    e.preventDefault();
+  
+const handleSubmit = async (e) => {
+  e.preventDefault();
 
-    setError("");
-    setLoading(true);
+  setError("");
 
-    try {
-      const data = await loginUser(username, password);
+  const cleanUsername = username.trim();
 
-      if (data?.token) {
-        saveAuthData(data.token);
-        onLoginSuccess(data.token);
-      } else {
-        setError("Login failed. No authentication token received.");
-      }
-    } catch (err) {
-      console.error("Login Error:", err);
+  if (!cleanUsername || !password) {
+    setError("Please enter username and password.");
+    return;
+  }
+
+  setLoading(true);
+
+  try {
+    // API Login
+    const data = await loginUser(cleanUsername, password);
+
+    // Check authentication token
+    if (!data || !data.token) {
+      throw new Error("Authentication token was not received.");
+    }
+
+    // Save token and user information
+    saveAuthData(data.token);
+
+    // Update App authentication state
+    onLoginSuccess(data.token);
+
+    console.log("Login Successful!");
+    console.log("Token saved successfully!");
+
+  } catch (err) {
+    console.error("Login Error:", err);
+
+    if (err.code === "ERR_NETWORK") {
+      setError(
+        "Unable to connect to the server. Please check your internet connection."
+      );
+    } else if (
+      err.response?.status === 401 ||
+      err.response?.status === 400
+    ) {
+      setError("Invalid username or password! Please try again.");
+    } else {
+      const apiMessage = err.response?.data?.message;
 
       setError(
-        err?.response?.data?.message ||
-        "Invalid username or password! Please check and try again."
+        apiMessage ||
+        err.message ||
+        "Login failed. Please try again."
       );
-    } finally {
-      setLoading(false);
     }
-  };
+
+  } finally {
+    setLoading(false);
+  }
+};
+
 
   return (
     <div className="colorful-login-wrapper">

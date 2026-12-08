@@ -8,7 +8,7 @@ import {
 } from "react-router-dom";
 
 import toast from "react-hot-toast";
-
+import "./EditProduct.css";
 const EditProduct = ({
   products,
   loading,
@@ -127,68 +127,115 @@ const EditProduct = ({
           Update your product information.
         </p>
 
-        <form onSubmit={handleSubmit}>
+       
+<form onSubmit={handleSubmit}>
 
-          <label>Product Name</label>
+  <div className="edit-form-grid">
 
-          <input
-            type="text"
-            name="title"
-            value={product.title}
-            onChange={handleChange}
-            required
-          />
+    {/* PRODUCT NAME */}
 
-          <label>Price ($)</label>
+    <div className="edit-form-group">
+      <label>Product Name</label>
 
-          <input
-            type="number"
-            name="price"
-            min="0.01"
-            step="0.01"
-            value={product.price}
-            onChange={handleChange}
-            required
-          />
+      <input
+        type="text"
+        name="title"
+        placeholder="Enter product name"
+        value={product.title}
+        onChange={handleChange}
+        required
+      />
+    </div>
 
-          <label>Category</label>
+    {/* PRICE */}
 
-          <input
-            type="text"
-            name="category"
-            value={product.category}
-            onChange={handleChange}
-            required
-          />
+    <div className="edit-form-group">
+      <label>Price ($)</label>
 
-          <label>Image URL</label>
+      <input
+        type="number"
+        name="price"
+        min="0.01"
+        step="0.01"
+        placeholder="Enter product price"
+        value={product.price}
+        onChange={handleChange}
+        required
+      />
+    </div>
 
-          <input
-            type="url"
-            name="image"
-            value={product.image}
-            onChange={handleChange}
-            required
-          />
+    {/* CATEGORY */}
 
-          <label>Description</label>
+    <div className="edit-form-group">
+      <label>Category</label>
 
-          <textarea
-            name="description"
-            value={product.description}
-            onChange={handleChange}
-            required
-          />
+      <input
+        type="text"
+        name="category"
+        placeholder="Enter product category"
+        value={product.category}
+        onChange={handleChange}
+        required
+      />
+    </div>
 
-          <button
-            type="submit"
-            className="update-product-btn"
-            disabled={saving}
-          >
-            {saving ? "Updating..." : "✓ Update Product"}
-          </button>
+    {/* IMAGE URL */}
 
-        </form>
+    <div className="edit-form-group">
+      <label>Image URL</label>
+
+      <input
+        type="url"
+        name="image"
+        placeholder="Enter product image URL"
+        value={product.image}
+        onChange={handleChange}
+        required
+      />
+    </div>
+
+    {/* DESCRIPTION */}
+
+    <div className="edit-form-group edit-description-group">
+      <label>Description</label>
+
+      <textarea
+        name="description"
+        placeholder="Write product description..."
+        value={product.description}
+        onChange={handleChange}
+        required
+      />
+    </div>
+
+  </div>
+
+  {/* ACTION BUTTONS */}
+
+  <div className="edit-form-actions">
+
+    <button
+      type="submit"
+      className="update-product-btn"
+      disabled={saving}
+    >
+      {saving ? "Updating..." : "✓ Update Product"}
+    </button>
+
+    <button
+      type="button"
+      className="edit-cancel-btn"
+      onClick={() => navigate("/", {
+        state: { activeTab: "products" }
+      })}
+    >
+      Cancel
+    </button>
+
+  </div>
+
+</form>
+
 
       </div>
 

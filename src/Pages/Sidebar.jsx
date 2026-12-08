@@ -8,7 +8,8 @@ import "./Sidebar.css";
 const Sidebar = ({
   activeTab = "dashboard",
   setActiveTab,
-  cartCount = 0
+  cartCount = 0,
+  wishlistCount = 0
 }) => {
 
   const navigate = useNavigate();
@@ -37,6 +38,7 @@ const Sidebar = ({
   };
 
   const menuItems = [
+    
     {
       id: "dashboard",
       icon: "📊",
@@ -47,16 +49,26 @@ const Sidebar = ({
       icon: "📦",
       label: "Products"
     },
+{
+  id: "wishlist",
+  icon: "❤️",
+  label: "Wishlist"
+},
+
+{
+  id: "orders",
+  icon: "📋",
+  label: "Orders"
+},
+
+
     {
       id: "users",
       icon: "👥",
       label: "User List"
     },
-    {
-      id: "carts",
-      icon: "🛒",
-      label: "Carts"
-    }
+   
+    
   ];
 
   return (
@@ -102,7 +114,11 @@ const Sidebar = ({
             <span className="sf-nav-label">
               {item.label}
             </span>
-
+{item.id === "wishlist" && wishlistCount > 0 && (
+  <span className="sf-cart-count sf-wishlist-count">
+    {wishlistCount}
+  </span>
+)}
           </button>
 
         ))}

@@ -16,6 +16,8 @@ import Home from "./Pages/Home";
 import AddProduct from "./Pages/AddProduct";
 import EditProduct from "./Pages/EditProduct";
 import Cart from "./Pages/Cart";
+import Checkout from "./Pages/Checkout";
+import OrderTracking from "./Pages/OrderTracking";
 import Sidebar from "./Pages/Sidebar";
 import UserDetails from "./Pages/UserDetails";
 import ProductDetails from "./Pages/ProductDetails";
@@ -162,40 +164,58 @@ function App() {
     }
   };
 
-  // ADD TO CART
-  const handleAddToCart = (product) => {
-    const existingProduct = cartItems.find(
-      (item) => Number(item.id) === Number(product.id)
-    );
+  
+// ADD TO CART
 
-    let updatedCart;
+const handleAddToCart = (product, quantity = 1) => {
 
-    if (existingProduct) {
-      updatedCart = cartItems.map((item) =>
-        Number(item.id) === Number(product.id)
-          ? {
-              ...item,
-              quantity: (Number(item.quantity) || 0) + 1,
-            }
-          : item
-      );
-    } else {
-      updatedCart = [
-        ...cartItems,
-        {
-          ...product,
-          quantity: 1,
-        },
-      ];
-    }
+  const addQuantity = Math.max(
+    1,
+    Number(quantity) || 1
+  );
 
-    setCartItems(updatedCart);
+  const existingProduct = cartItems.find(
+  item =>
+    Number(item.id) === Number(product.id) &&
+    (item.selectedSize || "") === (product.selectedSize || "")
+);
 
-    localStorage.setItem(
-      "cartItems",
-      JSON.stringify(updatedCart)
-    );
-  };
+let updatedCart;
+
+if (existingProduct) {
+
+  updatedCart = cartItems.map(item =>
+    Number(item.id) === Number(product.id) &&
+    (item.selectedSize || "") === (product.selectedSize || "")
+      ? {
+          ...item,
+          quantity:
+            (Number(item.quantity) || 0) + addQuantity,
+        }
+      : item
+  );
+
+} else {
+
+  updatedCart = [
+    ...cartItems,
+    {
+      ...product,
+      quantity: addQuantity,
+    },
+  ];
+
+}
+
+
+  setCartItems(updatedCart);
+
+  localStorage.setItem(
+    "cartItems",
+    JSON.stringify(updatedCart)
+  );
+};
+
 
   // REMOVE FROM CART
   const handleRemoveFromCart = (id) => {
@@ -210,6 +230,23 @@ function App() {
       JSON.stringify(updatedCart)
     );
   };
+
+
+// ======================================
+// CLEAR CART
+// ======================================
+
+const handleClearCart = () => {
+
+  setCartItems([]);
+
+  localStorage.setItem(
+    "cartItems",
+    JSON.stringify([])
+  );
+
+};
+
 
   // UPDATE CART QUANTITY
   const handleUpdateQuantity = (id, newQuantity) => {
@@ -317,23 +354,42 @@ function App() {
           }
         />
 
-        {/* PRODUCT DETAILS */}
-        <Route
+{/* PRODUCT DETAILS - SIDEBAR FIXED */}
+
+<Route
   path="/product-details/:id"
   element={
     token ? (
-      <ProductDetails
-        products={products}
-        loading={loading}
-        onDeleteProduct={handleDeleteProduct}
-        onAddToCart={handleAddToCart}
-      />
+      <div className="home-layout">
+
+        {/* LEFT SIDEBAR */}
+
+        <Sidebar
+          activeTab="products"
+          cartCount={cartCount}
+        />
+
+        {/* PRODUCT DETAILS CONTENT */}
+
+        <main className="home-main">
+
+          <ProductDetails
+            products={products}
+            loading={loading}
+            onDeleteProduct={handleDeleteProduct}
+            onAddToCart={handleAddToCart}
+          />
+
+        </main>
+
+      </div>
     ) : (
       <Navigate to="/login" replace />
     )
   }
 />
 
+      
         {/* ADD PRODUCT */}
         <Route
           path="/add-product"
@@ -385,6 +441,7 @@ function App() {
                     cartItems={cartItems}
                     onRemoveFromCart={handleRemoveFromCart}
                     onUpdateQuantity={handleUpdateQuantity}
+                      onClearCart={handleClearCart}
                   />
                 </main>
 
@@ -394,6 +451,62 @@ function App() {
             )
           }
         />
+
+{/* ======================================
+    CHECKOUT PAGE
+====================================== */}
+
+<Route
+  path="/checkout"
+  element={
+    token ? (
+      <div className="home-layout">
+
+        <Sidebar
+          activeTab="cart"
+          cartCount={cartCount}
+        />
+
+        <main className="home-main">
+          <Checkout
+            cartItems={cartItems}
+            onClearCart={handleClearCart}
+          />
+        </main>
+
+      </div>
+    ) : (
+      <Navigate to="/login" replace />
+    )
+  }
+/>
+
+{/* ======================================
+    ORDER TRACKING PAGE
+====================================== */}
+
+<Route
+  path="/track-order/:orderId"
+  element={
+    token ? (
+      <div className="home-layout">
+
+        <Sidebar
+          activeTab="orders"
+          cartCount={cartCount}
+        />
+
+        <main className="home-main">
+          <OrderTracking />
+        </main>
+
+      </div>
+    ) : (
+      <Navigate to="/login" replace />
+    )
+  }
+/>
+
 
         {/* USER DETAILS */}
         <Route
